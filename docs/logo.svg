@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">pic2bead</title>
+  <defs>
+    <g id="bead">
+      <circle cy="3" r="24" fill="currentColor"/>
+      <circle cy="3" r="24" fill="#171725" opacity=".28"/>
+      <circle r="24" fill="currentColor"/>
+      <path d="M-18-6A19 19 0 0 1-6-18" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="4" opacity=".58"/>
+      <circle r="9.5" fill="#191923"/>
+      <path d="M-9.5 0A9.5 9.5 0 0 1 9.5 0V3A10 10 0 0 0-9.5 3Z" fill="currentColor" opacity=".38"/>
+    </g>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="#191923"/>
+  <use href="#bead" x="38" y="36.5" color="#ffbf24"/>
+  <use href="#bead" x="90" y="36.5" color="#ff731d"/>
+  <use href="#bead" x="38" y="88.5" color="#31d6a6"/>
+  <use href="#bead" x="90" y="88.5" color="#64acff"/>
+</svg>

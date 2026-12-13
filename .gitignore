@@ -1,0 +1,11 @@
+# 构建产物 / 本地临时产物（部署用 dist，由 CI 或手动构建生成）
+dist/
+out/
+node_modules/
+.cache/
+.env
+.env.*
+*.bead.json
+__pycache__/
+*.log
+.DS_Store

@@ -1,0 +1,19 @@
+{
+  "name": "pic2bead",
+  "license": "MIT",
+  "homepage": "https://chongxiaochen.github.io/pic2bead/",
+  "repository": "github:ChongxiaoChen/pic2bead",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "拼豆图纸生成器：图片 → 有限色卡拼豆图纸",
+  "scripts": {
+    "build": "node build.mjs",
+    "open": "node build.mjs --open",
+    "test": "node test/core.test.mjs && node test/project.test.mjs && node test/view.test.mjs && node test/export.test.mjs",
+    "verify": "node tools/verify.mjs",
+    "check": "npm run test && npm run build && npm run verify",
+    "preview": "node tools/preview.mjs",
+    "share": "node tools/share.mjs"
+  }
+}

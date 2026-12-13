@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>拼豆图纸生成器 · 图片转拼豆图纸</title>
+<style>/*__STYLE__*/</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo"><i></i><i></i><i></i><i></i></span>
+    <div class="brand-text">
+      <h1>拼豆图纸生成器</h1>
+      <p>图片 → 有限色卡拼豆图纸</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button id="btn-import-project" class="btn ghost" title="打开 .bead.json 图纸文件（Ctrl+O）">导入图纸</button>
+    <button id="btn-save-project" class="btn ghost" data-export disabled title="把当前图纸存成 .bead.json，之后可以再次打开（Ctrl+S）">保存图纸</button>
+    <button id="btn-export-csv" class="btn" data-export disabled>清单 CSV</button>
+    <button id="btn-print" class="btn" data-export disabled>打印图纸</button>
+    <button id="btn-export-plain" class="btn" data-export disabled title="只有色块和细网格（没有标题、色号、图例），用来导入拼豆大王等其他 App 的图纸识别">纯净图纸</button>
+    <button id="btn-export-png" class="btn primary" data-export disabled>导出 PNG</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+
+    <section class="card">
+      <h2><span class="step">1</span>选择图片</h2>
+      <div id="dropzone" class="dropzone">
+        <canvas id="src-canvas"></canvas>
+        <div id="dropzone-hint" class="dropzone-hint">
+          <span class="dz-icon">⬆</span>
+          <p class="dz-main">拖入图片 / 点击选择 / Ctrl+V 粘贴</p>
+          <p class="muted small">JPG · PNG · WebP · GIF（取第一帧）</p>
+          <p class="muted small">也可以把 .bead.json 图纸文件拖进来</p>
+        </div>
+        <input type="file" id="file-input" accept="image/*" hidden>
+        <input type="file" id="project-input" accept=".json,application/json" hidden>
+      </div>
+      <div class="row-between">
+        <span id="img-meta" class="muted small ellipsis">未选择图片</span>
+        <span class="row-tight">
+          <button id="btn-demo" class="link small">载入示例</button>
+          <button id="btn-new-project" class="link small" hidden>新建图纸</button>
+          <button id="btn-change-img" class="link small" hidden>换一张</button>
+          <button id="btn-reset-crop" class="link small" hidden>重置裁切</button>
+        </span>
+      </div>
+      <p id="crop-hint" class="hint" hidden>在图上拖动框选要转换的区域 · 双击恢复全图</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">2</span>画面调整</h2>
+      <div class="field">
+        <label for="in-brightness">亮度 <output id="out-brightness">100%</output></label>
+        <input type="range" id="in-brightness" min="50" max="150" value="100">
+      </div>
+      <div class="field">
+        <label for="in-contrast">对比度 <output id="out-contrast">100%</output></label>
+        <input type="range" id="in-contrast" min="50" max="150" value="100">
+      </div>
+      <div class="field">
+        <label for="in-saturation">饱和度 <output id="out-saturation">100%</output></label>
+        <input type="range" id="in-saturation" min="0" max="200" value="100">
+      </div>
+      <div class="field-row">
+        <label for="in-bgmode">背景</label>
+        <select id="in-bgmode">
+          <option value="keep">保留原样</option>
+          <option value="white">铺白底</option>
+          <option value="key">抠掉指定颜色</option>
+        </select>
+      </div>
+      <div class="field-row" id="bg-key-row" hidden>
+        <label for="in-bgcolor">要抠掉的色</label>
+        <span class="color-pick">
+          <input type="color" id="in-bgcolor" value="#ffffff">
+          <output id="out-bgcolor">#FFFFFF</output>
+        </span>
+      </div>
+      <div class="field" id="bg-tol-field" hidden>
+        <label for="in-bgtol">容差 <output id="out-bgtol">12</output></label>
+        <input type="range" id="in-bgtol" min="2" max="40" value="12">
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">3</span>图纸规格</h2>
+      <div class="field-row">
+        <label for="in-palette">色卡</label>
+        <select id="in-palette"></select>
+      </div>
+      <div class="field-row">
+        <label for="in-board">底板规格</label>
+        <select id="in-board">
+          <option value="29">29 × 29 格（中板）</option>
+          <option value="52" selected>52 × 52 格（大板）</option>
+          <option value="78">78 × 78 格（超大板）</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <label for="in-bead">豆子规格</label>
+        <select id="in-bead">
+          <option value="2.6" selected>2.6mm 迷你豆</option>
+          <option value="5">5mm 标准豆</option>
+          <option value="10">10mm 大颗豆</option>
+        </select>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="in-gridw">宽（格）</label>
+          <input type="number" id="in-gridw" min="8" max="156" step="1" value="104">
+        </div>
+        <div class="field">
+          <label for="in-gridh">高（格）</label>
+          <input type="number" id="in-gridh" min="8" max="156" step="1" value="104">
+        </div>
+      </div>
+      <div class="chips" id="grid-presets">
+        <button data-mult="1" title="宽度设为 52 格（52 板 × 1）">52×1</button>
+        <button data-mult="2" class="on" title="宽度设为 104 格（52 板 × 2）">52×2</button>
+        <button data-mult="3" title="宽度设为 156 格（52 板 × 3）">52×3</button>
+      </div>
+      <label class="check"><input type="checkbox" id="in-lock" checked> 锁定原图比例</label>
+      <div class="field">
+        <label for="in-k">最多用几种豆子 <output id="out-k">32</output></label>
+        <input type="range" id="in-k" min="32" max="221" value="32">
+      </div>
+      <div class="chips" id="k-chips">
+        <button data-k="32" class="on">32</button>
+        <button data-k="48">48</button>
+        <button data-k="64">64</button>
+        <button data-k="96">96</button>
+        <button data-k="128">128</button>
+        <button data-k="all" title="使用当前色卡的全部颜色">全部</button>
+      </div>
+      <div class="field">
+        <label for="in-dither">抖动 <output id="out-dither">关</output></label>
+        <input type="range" id="in-dither" min="0" max="100" value="0">
+      </div>
+      <p class="hint">抖动能用少量颜色换回一点渐变，代价是画面略「颗粒」。</p>
+      <p class="hint">参数改完自动生成图纸，不用手动点。</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">4</span>豆子清单 <span id="legend-summary" class="pill"></span></h2>
+      <div class="row-between legend-tools">
+        <span class="muted small">点色块设为画笔</span>
+        <button id="btn-legend-sort" class="link small">按数量 ↓</button>
+      </div>
+      <div id="legend" class="legend"><p class="muted small">生成后显示</p></div>
+    </section>
+
+    <section class="card tips">
+      <h2>小贴士</h2>
+      <ul>
+        <li>先用「裁切」把主体框出来，边缘杂物会被平均成脏色。</li>
+        <li>颜色数 32–48 最好用（从 32 起）；上限是当前色卡的全部颜色（MARD 221 就是 221 种，选「全部」即可）。</li>
+        <li>图案边缘在深色背景上会「吃」细节，把背景色调亮一点更准。</li>
+        <li>默认工具是「拖动」<kbd>H</kbd>：拖动只移动视野、不会误画；要改图再按 <kbd>B</kbd> 切画笔、<kbd>E</kbd> 橡皮、<kbd>I</kbd> 吸管，<kbd>Ctrl+Z</kbd> 撤销。画面拖乱/缩放乱了点「恢复视图」，手绘多了点「清除手绘」。</li>
+        <li>底板规格有 29×29（中板）、52×52（大板）、78×78（超大板）三种：宽高可以填任意格数，不再强制吸附到底板的整块倍数；底板规格只决定分板橙线和打印分页，想要正好整块板的尺寸就点下方快选。</li>
+        <li>豆子规格分 2.6mm（迷你）/ 5mm（标准）/ 10mm（大颗）：孔距约等于豆径，成品尺寸按「格数 × 豆径」算，底板下拉里的 cm 数、画布上方工具条正中的橙色汇总和导出图纸标题都会跟着变。</li>
+        <li>「保存图纸」把当前图纸存成 .bead.json（含手绘修改和原图缩略图），「导入图纸」或把文件拖进页面就能接着改；快捷键 <kbd>Ctrl+S</kbd>／<kbd>Ctrl+O</kbd>。</li>
+        <li>图纸会自动存在浏览器里，关掉页面重新打开会自动恢复上一次的图纸。</li>
+      </ul>
+    </section>
+
+  </aside>
+
+  <div
+    class="splitter"
+    id="splitter"
+    role="separator"
+    aria-orientation="vertical"
+    aria-label="拖动调整左侧参数栏宽度"
+    title="拖动调整左右宽度 · 双击恢复默认"
+    tabindex="0"
+  ></div>
+
+  <section class="workspace">
+    <div class="toolbar">
+      <div class="tools" role="group" aria-label="画笔工具">
+        <button class="tool" data-tool="brush" title="画笔 B">✎</button>
+        <button class="tool" data-tool="eraser" title="橡皮 E">▨</button>
+        <button class="tool" data-tool="picker" title="吸管 I">◎</button>
+        <button class="tool on" data-tool="pan" title="拖动 H / 空格（默认）">✥</button>
+      </div>
+      <div class="brush-preview" id="brush-preview" title="当前画笔颜色">
+        <span class="sw"></span><span class="code">—</span>
+      </div>
+      <span class="spacer"></span>
+      <span id="size-hint" class="size-hint" title="按豆子规格的孔距估算">104 × 104 格 · 成品约 27 × 27 cm · 4 块 52×52 底板 · 10816 颗</span>
+      <span class="spacer"></span>
+      <label class="check small"><input type="checkbox" id="in-show-codes" checked> 色号</label>
+      <label class="check small"><input type="checkbox" id="in-show-board" checked> 底板线</label>
+      <span class="sep"></span>
+      <button id="btn-zoom-out" class="btn icon" title="缩小 -">−</button>
+      <span id="zoom-label" class="muted small mono">14 px/格</span>
+      <button id="btn-zoom-in" class="btn icon" title="放大 +">＋</button>
+      <button id="btn-fit" class="btn small" title="适应窗口 F">适应窗口</button>
+      <button id="btn-reset-view" class="btn small" data-export disabled title="把图纸在画布上的位置和大小恢复成刚生成时的样子">恢复视图</button>
+      <button id="btn-reset-edits" class="btn small" data-export disabled title="清除全部手绘，恢复成自动生成的原始图纸（不改画布位置和缩放）">清除手绘</button>
+    </div>
+
+    <div class="canvas-wrap" id="canvas-wrap">
+      <canvas id="pattern-canvas" tabindex="0"></canvas>
+      <div class="empty-state" id="empty-state">
+        <span class="es-icon">🧩</span>
+        <p class="es-main">还没有图纸</p>
+        <p class="muted">左侧上传一张图片，会自动生成图纸</p>
+        <p class="muted small">也可以直接把 .bead.json 图纸文件拖进来</p>
+      </div>
+      <div class="busy" id="busy" hidden><span class="spinner"></span>正在计算…</div>
+      <div class="tooltip" id="tooltip" hidden></div>
+    </div>
+  </section>
+</main>
+
+<script>/*__SCRIPT__*/</script>
+</body>
+</html>
