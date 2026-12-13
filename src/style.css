@@ -56,22 +56,7 @@ button { font-family: inherit; }
 
 .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
 
-.logo {
-  width: 30px;
-  height: 30px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2px;
-  padding: 3px;
-  background: #18181b;
-  border-radius: 9px;
-  flex: none;
-}
-.logo i { border-radius: 2px; display: block; }
-.logo i:nth-child(1) { background: #fbbf24; }
-.logo i:nth-child(2) { background: #f97316; }
-.logo i:nth-child(3) { background: #34d399; }
-.logo i:nth-child(4) { background: #60a5fa; }
+.logo { display: block; flex: none; }
 
 .brand-text { min-width: 0; }
 .brand-text h1 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }

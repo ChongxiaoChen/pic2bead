@@ -99,6 +99,8 @@ async function main() {
 
   const template = await readFile(join(SRC, 'index.html'), 'utf8');
   const css = await readFile(join(SRC, 'style.css'), 'utf8');
+  // 顶栏和标签页共用 README 的图标，单文件版离线也能显示。
+  const logo = await readFile(join(ROOT, 'docs', 'logo.svg'), 'base64');
 
   const styleMarker = '/*__STYLE__*/';
   const scriptMarker = '/*__SCRIPT__*/';
@@ -106,6 +108,7 @@ async function main() {
   if (!template.includes(scriptMarker)) throw new Error('index.html 缺少 `/*__SCRIPT__*/` 占位符');
 
   let html = template
+    .replaceAll('../docs/logo.svg', `data:image/svg+xml;base64,${logo}`)
     .replace(styleMarker, () => css.trimEnd())
     .replace(scriptMarker, () => `"use strict";\n${banner(version)}\n\n${bundle}\n`);
 

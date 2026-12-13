@@ -81,6 +81,11 @@ async function main() {
   if (dist) {
     if (dist.includes('/*__STYLE__*/')) fail('dist 里 style 占位符没替换');
     if (dist.includes('/*__SCRIPT__*/')) fail('dist 里 script 占位符没替换');
+    const logo = 'data:image/svg+xml;base64,' + await readFile(path.join(ROOT, 'docs/logo.svg'), 'base64');
+    const headerLogo = dist.match(/<img\b[^>]*class="logo"[^>]*>/)?.[0];
+    const tabIcon = dist.match(/<link\b[^>]*rel="icon"[^>]*>/)?.[0];
+    if (!headerLogo?.includes(`src="${logo}"`)) fail('顶栏未内联 README 图标');
+    if (!tabIcon?.includes(`href="${logo}"`)) fail('浏览器标签页未内联 README 图标');
     if (/^\s*import\s/m.test(dist)) fail('dist 里仍有 ES import 语句');
     if (!/data:image\/png;base64,[A-Za-z0-9+/=]{1000,}/.test(dist)) fail('dist 里没有内联示例图');
     const sm = /<script>([\s\S]*?)<\/script>/.exec(dist);
