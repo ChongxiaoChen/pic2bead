@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<!-- /*! * 拼豆图纸生成器 · 单文件版 0.1.0 * 由 build.mjs 生成于 2026/12/13 17:41:17 * 纯前端运行，无任何外部依赖；色卡：MARD 221 / MARD 291 / Perler MIDI / Hama MIDI / Artkal S */ -->
+<!-- /*! * 拼豆图纸生成器 · 单文件版 0.1.0 * 由 build.mjs 生成于 2026/12/13 21:51:19 * 纯前端运行，无任何外部依赖；色卡：MARD 221 / MARD 291 / Perler MIDI / Hama MIDI / Artkal S */ -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>拼豆图纸生成器 · 图片转拼豆图纸</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPgogIDx0aXRsZSBpZD0idGl0bGUiPnBpYzJiZWFkPC90aXRsZT4KICA8ZGVmcz4KICAgIDxnIGlkPSJiZWFkIj4KICAgICAgPGNpcmNsZSBjeT0iMyIgcj0iMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIvPgogICAgICA8Y2lyY2xlIGN5PSIzIiByPSIyNCIgZmlsbD0iIzE3MTcyNSIgb3BhY2l0eT0iLjI4Ii8+CiAgICAgIDxjaXJjbGUgcj0iMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIvPgogICAgICA8cGF0aCBkPSJNLTE4LTZBMTkgMTkgMCAwIDEtNi0xOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iNCIgb3BhY2l0eT0iLjU4Ii8+CiAgICAgIDxjaXJjbGUgcj0iOS41IiBmaWxsPSIjMTkxOTIzIi8+CiAgICAgIDxwYXRoIGQ9Ik0tOS41IDBBOS41IDkuNSAwIDAgMSA5LjUgMFYzQTEwIDEwIDAgMCAwLTkuNSAzWiIgZmlsbD0iY3VycmVudENvbG9yIiBvcGFjaXR5PSIuMzgiLz4KICAgIDwvZz4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIzMCIgZmlsbD0iIzE5MTkyMyIvPgogIDx1c2UgaHJlZj0iI2JlYWQiIHg9IjM4IiB5PSIzNi41IiBjb2xvcj0iI2ZmYmYyNCIvPgogIDx1c2UgaHJlZj0iI2JlYWQiIHg9IjkwIiB5PSIzNi41IiBjb2xvcj0iI2ZmNzMxZCIvPgogIDx1c2UgaHJlZj0iI2JlYWQiIHg9IjM4IiB5PSI4OC41IiBjb2xvcj0iIzMxZDZhNiIvPgogIDx1c2UgaHJlZj0iI2JlYWQiIHg9IjkwIiB5PSI4OC41IiBjb2xvcj0iIzY0YWNmZiIvPgo8L3N2Zz4K">
 <style>/* style.css — 拼豆图纸生成器 */
 :root {
   --bg: #f4f4f5;
@@ -64,22 +65,7 @@ button { font-family: inherit; }
 
 .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
 
-.logo {
-  width: 30px;
-  height: 30px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2px;
-  padding: 3px;
-  background: #18181b;
-  border-radius: 9px;
-  flex: none;
-}
-.logo i { border-radius: 2px; display: block; }
-.logo i:nth-child(1) { background: #fbbf24; }
-.logo i:nth-child(2) { background: #f97316; }
-.logo i:nth-child(3) { background: #34d399; }
-.logo i:nth-child(4) { background: #60a5fa; }
+.logo { display: block; flex: none; }
 
 .brand-text { min-width: 0; }
 .brand-text h1 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
@@ -681,7 +667,7 @@ kbd {
 
 <header class="topbar">
   <div class="brand">
-    <span class="logo"><i></i><i></i><i></i><i></i></span>
+    <img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPgogIDx0aXRsZSBpZD0idGl0bGUiPnBpYzJiZWFkPC90aXRsZT4KICA8ZGVmcz4KICAgIDxnIGlkPSJiZWFkIj4KICAgICAgPGNpcmNsZSBjeT0iMyIgcj0iMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIvPgogICAgICA8Y2lyY2xlIGN5PSIzIiByPSIyNCIgZmlsbD0iIzE3MTcyNSIgb3BhY2l0eT0iLjI4Ii8+CiAgICAgIDxjaXJjbGUgcj0iMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIvPgogICAgICA8cGF0aCBkPSJNLTE4LTZBMTkgMTkgMCAwIDEtNi0xOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iNCIgb3BhY2l0eT0iLjU4Ii8+CiAgICAgIDxjaXJjbGUgcj0iOS41IiBmaWxsPSIjMTkxOTIzIi8+CiAgICAgIDxwYXRoIGQ9Ik0tOS41IDBBOS41IDkuNSAwIDAgMSA5LjUgMFYzQTEwIDEwIDAgMCAwLTkuNSAzWiIgZmlsbD0iY3VycmVudENvbG9yIiBvcGFjaXR5PSIuMzgiLz4KICAgIDwvZz4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIzMCIgZmlsbD0iIzE5MTkyMyIvPgogIDx1c2UgaHJlZj0iI2JlYWQiIHg9IjM4IiB5PSIzNi41IiBjb2xvcj0iI2ZmYmYyNCIvPgogIDx1c2UgaHJlZj0iI2JlYWQiIHg9IjkwIiB5PSIzNi41IiBjb2xvcj0iI2ZmNzMxZCIvPgogIDx1c2UgaHJlZj0iI2JlYWQiIHg9IjM4IiB5PSI4OC41IiBjb2xvcj0iIzMxZDZhNiIvPgogIDx1c2UgaHJlZj0iI2JlYWQiIHg9IjkwIiB5PSI4OC41IiBjb2xvcj0iIzY0YWNmZiIvPgo8L3N2Zz4K" width="30" height="30" alt="">
     <div class="brand-text">
       <h1>拼豆图纸生成器</h1>
       <p>图片 → 有限色卡拼豆图纸</p>
@@ -895,7 +881,7 @@ kbd {
 <script>"use strict";
 /*!
  * 拼豆图纸生成器 · 单文件版 0.1.0
- * 由 build.mjs 生成于 2026/12/13 17:41:17
+ * 由 build.mjs 生成于 2026/12/13 21:51:19
  * 纯前端运行，无任何外部依赖；色卡：MARD 221 / MARD 291 / Perler MIDI / Hama MIDI / Artkal S
  */
 
