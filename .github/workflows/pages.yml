@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Build pic2bead for GitHub Pages
 
 on:
   push:
@@ -7,11 +7,9 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pic2bead-pages
   cancel-in-progress: true
 
 jobs:
@@ -19,6 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      pages: read
+    outputs:
+      source: ${{ steps.pages.outputs.source }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -29,13 +30,31 @@ jobs:
           package-manager-cache: false
       - name: Test, build and verify the single-file site
         run: npm run check
+      - name: Check the configured Pages publishing source
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type'); then
+            echo "source=$source" >> "$GITHUB_OUTPUT"
+            echo "Pages build type: $source"
+          else
+            echo "::notice::Pages settings unavailable. Skipping deployment."
+          fi
       - uses: actions/upload-pages-artifact@v4
+        if: steps.pages.outputs.source == 'workflow'
         with:
           path: dist
 
+  # Branch-based sites are deployed by GitHub when gh-pages is updated.
   deploy:
+    if: needs.build.outputs.source == 'workflow'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

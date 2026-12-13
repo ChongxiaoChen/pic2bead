@@ -5,6 +5,7 @@
   <p>
     <a href="https://chongxiaochen.github.io/pic2bead/"><strong>Open the app</strong></a> ·
     <a href="https://chongxiaochen.github.io/pic2bead/?demo">Try the cat example</a> ·
+    <a href="https://github.com/ChongxiaoChen/pic2bead/archive/refs/heads/gh-pages.zip">Offline ZIP</a> ·
     <a href="README.md">简体中文</a>
   </p>
   <p>
@@ -49,9 +50,11 @@ Palette colors are approximate. Lighting, materials and production batches affec
 
 See [image quantization](src/quantize.js) and [color matching](src/color.js) for the implementation.
 
-## Run locally
+## Run offline or build from source
 
-Use Node.js 18 or newer. The project has no npm dependencies.
+[Download the offline ZIP](https://github.com/ChongxiaoChen/pic2bead/archive/refs/heads/gh-pages.zip), extract it and open `index.html` in a browser.
+
+To build from source, use Node.js 18 or newer. The project has no npm dependencies.
 
 ```sh
 git clone https://github.com/ChongxiaoChen/pic2bead.git

@@ -5,6 +5,7 @@
   <p>
     <a href="https://chongxiaochen.github.io/pic2bead/"><strong>在线使用</strong></a> ·
     <a href="https://chongxiaochen.github.io/pic2bead/?demo">试试猫咪示例</a> ·
+    <a href="https://github.com/ChongxiaoChen/pic2bead/archive/refs/heads/gh-pages.zip">离线版 ZIP</a> ·
     <a href="docs/guide.zh-CN.md">使用手册</a> · <a href="README.en.md">English</a>
   </p>
   <p>
@@ -47,9 +48,11 @@
 
 实现见[图像量化](src/quantize.js)和[色差计算](src/color.js)。
 
-## 本地运行
+## 离线使用与本地构建
 
-安装 Node.js 18 或更高版本后，直接运行下面的命令，无需安装 npm 依赖。
+下载[离线版 ZIP](https://github.com/ChongxiaoChen/pic2bead/archive/refs/heads/gh-pages.zip)，解压后双击 `index.html`，就能直接使用。
+
+从源码构建需要 Node.js 18 或更高版本，无需安装 npm 依赖。
 
 ```sh
 git clone https://github.com/ChongxiaoChen/pic2bead.git
@@ -57,7 +60,7 @@ cd pic2bead
 npm run check
 ```
 
-用浏览器打开生成的 `dist/index.html`。它包含全部脚本、样式、色卡和示例图，复制这一个文件就能离线使用。只需重新打包时运行 `npm run build`。
+用浏览器打开生成的 `dist/index.html`。它包含全部脚本、样式、色卡和示例图，复制这一个文件就能离线使用。只需重新打包时运行 `npm run build`。网站更新方式见[发布说明](docs/guide.zh-CN.md#发布网页)。
 
 ## 许可与来源
 
