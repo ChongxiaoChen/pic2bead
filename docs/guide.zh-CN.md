@@ -79,6 +79,6 @@
 
 ## 发布网页
 
-当前仓库在 `main` 上检查源码，GitHub Pages 从 [`gh-pages` 分支](https://github.com/ChongxiaoChen/pic2bead/tree/gh-pages)的根目录发布网页。更新网站时，在 `main` 运行 `npm run check`，再把生成的 `dist/index.html` 上传到 `gh-pages` 的根目录，保留 `.nojekyll` 和 `LICENSE`。在线版和离线 ZIP 都取自该分支。
+`main` 分支的[检查工作流](../.github/workflows/pages.yml)只运行测试、构建和自检。GitHub Pages 从 [`gh-pages` 分支](https://github.com/ChongxiaoChen/pic2bead/tree/gh-pages)的根目录发布网页，离线 ZIP 也取自这个分支。
 
-[构建工作流](../.github/workflows/pages.yml)会读取仓库的 Pages 发布方式。若仓库改为由 GitHub Actions 发布并允许 `main` 部署，工作流才会直接部署构建产物。此时需同步调整离线下载链接。
+更新网站时，在 `main` 运行 `npm run check`，再把生成的 `dist/index.html` 上传到 `gh-pages` 的根目录，保留 `.nojekyll` 和 `LICENSE`。
